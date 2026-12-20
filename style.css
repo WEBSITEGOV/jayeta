@@ -473,3 +473,31 @@ body:has(#open-invite:checked) {
   overflow-y: auto;
   height: auto;
 }
+
+
+/* Wedding wishes form */
+.wishes-section { padding-top: 65px; padding-bottom: 75px; }
+.wishes-form {
+  width: min(100%, 560px); margin: 28px auto 0; padding: clamp(20px, 4vw, 34px);
+  text-align: left; border: 1px solid #ddc99e;
+  background: linear-gradient(145deg, #fffdf7, #f8ecd8);
+  box-shadow: 0 12px 30px rgba(75,16,27,.07);
+}
+.wishes-form label {
+  display: block; margin: 0 0 8px; color: var(--maroon);
+  font: 600 12px Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+}
+.wishes-form input, .wishes-form textarea {
+  display: block; width: 100%; margin: 0 0 22px; padding: 14px 15px;
+  border: 1px solid #d9bd7d; border-radius: 2px; outline: none;
+  color: var(--ink); background: #fffefa; font: 17px 'Cormorant Garamond', Georgia, serif;
+}
+.wishes-form input:focus, .wishes-form textarea:focus {
+  border-color: #9b7133; box-shadow: 0 0 0 3px rgba(216,182,106,.18);
+}
+.wishes-form textarea { resize: vertical; min-height: 125px; }
+.wishes-submit {
+  width: 100%; margin-top: 2px; border: 1px solid var(--gold); cursor: pointer;
+  font: 600 12px Arial, sans-serif;
+}
+.wishes-note { margin: 14px 0 0; color: #8d7046; font: 12px/1.5 Arial, sans-serif; text-align: center; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b101b"><title>Wedding Invitation</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style_wishes.css">
 <style>
 /* Traditional Bengali wedding decorations and animated couple */
 .hero { position:relative; isolation:isolate; overflow:hidden; }
@@ -142,8 +142,24 @@
   </div>
  </section>
  <section class="venue"><p class="eyebrow">With love from the bride's family</p><h3>Wedding Venue</h3><h4>[Wedding Venue Name]</h4><p>[Full venue address, city]</p><p class="venue-note">We look forward to celebrating this auspicious occasion with you.</p></section>
- <section class="rsvp"><p class="eyebrow">With love</p><h3>We await your presence</h3><p>Kindly bless the couple with your presence and good wishes.</p>
- <a class="gold-button" href="mailto:your-email@example.com?subject=Wedding%20RSVP">RSVP by email</a></section>
+ <section class="rsvp" id="wishes">
+  <p class="eyebrow">With love</p>
+  <h3>Send Your Wishes</h3>
+  <p>Share your blessings and heartfelt wishes with the couple.</p>
+
+  <div class="wishes-form">
+   <label class="sr-only" for="weddingWish">Your wedding wishes</label>
+   <textarea
+    id="weddingWish"
+    rows="5"
+    maxlength="1500"
+    placeholder="Write your lovely wishes here..."
+    required
+   ></textarea>
+   <button class="gold-button" type="button" onclick="sendWeddingWish()">Send Wishes ❤️</button>
+   <p class="wishes-note">Your message will open in WhatsApp. Please press Send there to deliver it.</p>
+  </div>
+ </section>
  <footer>Invited with love by [Bride's Parents' Names] · [Bride's Name] &amp; [Groom's Name]</footer>
 </section>
 </main>
@@ -152,5 +168,33 @@
  <audio id="wedding-audio" loop preload="auto"><source src="wedding-music.mp3" type="audio/mpeg">Audio is not supported by your browser.</audio>
  <button id="music-toggle" type="button" aria-label="Play or pause wedding music">Play</button>
 </aside>
+
+<script>
+/* Replace this with the bride's WhatsApp number, including country code.
+   Example for India: 919876543210 (no +, spaces or hyphens). */
+const BRIDE_WHATSAPP_NUMBER = "918967102343";
+
+function sendWeddingWish() {
+  const wishField = document.getElementById("weddingWish");
+  const wish = wishField.value.trim();
+
+  if (!wish) {
+    alert("Please write your wishes first.");
+    wishField.focus();
+    return;
+  }
+
+  if (!/^\d{10,15}$/.test(BRIDE_WHATSAPP_NUMBER) ||
+      BRIDE_WHATSAPP_NUMBER === "91XXXXXXXXXX") {
+    alert("Please add the bride's WhatsApp number in the HTML first.");
+    return;
+  }
+
+  const message = encodeURIComponent("💐 Wedding Wishes 💐\n\n" + wish);
+  const whatsappUrl = "https://wa.me/" + BRIDE_WHATSAPP_NUMBER + "?text=" + message;
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+}
+</script>
+
 <script src="script.js"></script>
 </body></html>
